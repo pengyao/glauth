@@ -489,6 +489,7 @@ func (h ldapHandler) getSession(conn net.Conn) (ldapSession, error) {
 			}
 			return ldapSession{}, err
 		}
+		l.Debug = true
 		s = ldapSession{id: id, c: conn, ldap: l}
 		h.lock.Lock()
 		h.sessions[s.id] = s
